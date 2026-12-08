@@ -36,6 +36,11 @@ fileset(
     visibility = ["//tools/adt/idea/studio:__pkg__"],
 )
 
+# Note: //tools/vendor/google/appanalyzer and //tools/vendor/google/keepgator
+# migrated off //prebuilts/r8:r8 to @maven//:com.android.tools.r8, but keepgator
+# STILL depends on //prebuilts/r8/proto:library_analyzer_java_proto because
+# libraryanalyzerresult.proto is not published to gMaven. Do not delete
+# prebuilts/r8/proto/ when retiring //prebuilts/r8:r8.
 # managed by go/iml_to_build
 jvm_import(
     name = "r8",
@@ -55,8 +60,6 @@ jvm_import(
         "//tools/base/deploy/deployer:__pkg__",
         "//tools/base/deploy/test:__pkg__",
         "//tools/base/sdklib:__pkg__",
-        "//tools/vendor/google/appanalyzer:__subpackages__",
-        "//tools/vendor/google/keepgator:__subpackages__",
     ],
 )
 
